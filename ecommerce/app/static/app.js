@@ -364,7 +364,7 @@ async function openOrdersModal() {
           .join("");
         const ship = o.shipment;
         const canCancel = o.status === "pending" || o.status === "processing";
-        const canReturn = o.status === "delivered";
+        const canReturn = o.status === "delivered" || o.status === "partially_refunded";
         return `
           <div class="order-card">
             <div class="order-head">

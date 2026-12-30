@@ -31,8 +31,14 @@ def test_synthetic_seed_financial_integrity_and_policies(db_session: Session) ->
 
     orders = db_session.scalars(select(Order)).all()
     assert len(orders) == 25
+    leaked_markers = ("eligible", "return window", "45-day", "30-day", "outside standard", "card decline")
     for order in orders:
         assert order.total_cents == order.subtotal_cents - order.discount_cents + order.shipping_cents
         assert order.subtotal_cents == sum(item.line_total_cents for item in order.items)
         assert order.payment is not None
         assert order.payment.amount_cents == order.total_cents
+        note_lower = (order.notes or "").lower()
+        for marker in leaked_markers:
+            assert marker not in note_lower, (
+                f"Order {order.order_number} notes leaked evaluation ground truth ('{marker}'): {order.notes}"
+            )

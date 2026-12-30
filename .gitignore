@@ -27,4 +27,6 @@ ecommerce/data/
 # Logs, Evaluation Outputs & Coverage
 *.log
 coverage/
+.coverage
+.coverage.*
 .pytest_cache/
