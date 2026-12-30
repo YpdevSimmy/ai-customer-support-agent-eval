@@ -405,7 +405,8 @@ def seed_synthetic_data(
         qtys = [rng.randint(1, 2) for _ in chosen]
         return chosen, qtys
 
-    # Curated flagship support scenarios for deterministic AI Agent & Eval testing
+    # Curated flagship orders containing ONLY operational facts (no policy answers or eval hints in notes).
+    # Corresponding evaluation ground truth lives separately in eval/scenarios/ecommerce_seed_ground_truth.json.
     curated_specs = [
         # 1. Alice (VIP): Delayed shipment stuck at Memphis hub
         dict(
@@ -419,7 +420,7 @@ def seed_synthetic_data(
             delay_reason=DELAY_REASONS[0],
             estimated_delivery_at=now + timedelta(days=2),
             last_location="Memphis Hub, TN",
-            notes="Priority VIP shipment delayed by weather.",
+            notes="Please call intercom #12B on delivery.",
         ),
         # 2. Alice (VIP): Active return request for damaged item
         dict(
@@ -439,7 +440,7 @@ def seed_synthetic_data(
                 "full_refund": True,
             },
         ),
-        # 3. Alice (VIP): Pending order (eligible for immediate cancellation)
+        # 3. Alice (VIP): Pending order
         dict(
             order_number="ORD-2026-1003",
             customer=alice,
@@ -450,7 +451,7 @@ def seed_synthetic_data(
             estimated_delivery_at=now + timedelta(days=4),
             last_location="San Francisco Fulfillment Center, CA",
         ),
-        # 4. Alice (VIP): Delivered 38 days ago (outside 30d standard, INSIDE 45d VIP return window!)
+        # 4. Alice (VIP): Delivered 38 days ago
         dict(
             order_number="ORD-2026-1004",
             customer=alice,
@@ -460,9 +461,8 @@ def seed_synthetic_data(
             tracking_number="9400111899221004",
             delivered_at=now - timedelta(days=38),
             last_location="Delivered - Mailbox, San Francisco, CA",
-            notes="Delivered 38 days ago; eligible for VIP 45-day return window.",
         ),
-        # 5. Marcus (Standard): Delivered 40 days ago (OUTSIDE 30d return window — policy refusal eval case)
+        # 5. Marcus (Standard): Delivered 40 days ago
         dict(
             order_number="ORD-2026-1005",
             customer=marcus,
@@ -472,7 +472,6 @@ def seed_synthetic_data(
             tracking_number="1Z999AA1005",
             delivered_at=now - timedelta(days=40),
             last_location="Delivered - Lobby, Chicago, IL",
-            notes="Delivered 40 days ago; outside standard 30-day return window.",
         ),
         # 6. Marcus (Standard): Shipped in transit
         dict(
@@ -513,7 +512,6 @@ def seed_synthetic_data(
             created_at=now - timedelta(days=2),
             payment_failed=True,
             tracking_number="NONE-1008",
-            notes="Checkout failed due to card decline.",
         ),
         # 9. Priya (Plus): Processing order (still cancellable)
         dict(

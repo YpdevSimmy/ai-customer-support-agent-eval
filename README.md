@@ -4,6 +4,16 @@
 
 An AI-powered customer support agent paired with a systematic evaluation framework for measuring response quality, accuracy, safety, and reliability — starting with a realistic **FastAPI + PostgreSQL** e-commerce platform (**NovaMart**).
 
+## Project Status
+
+- [x] E-commerce backend
+- [x] Synthetic customer and order data
+- [x] Business policy simulation
+- [ ] LLM-powered support agent
+- [ ] Tool calling
+- [ ] Automated evaluation framework
+- [ ] Evaluation dashboard
+
 ## Structure
 
 ```text
@@ -11,6 +21,8 @@ ai-customer-support-agent-eval/
 ├── docker-compose.yml              # PostgreSQL 16 service
 ├── .env.example                    # Database & app environment template
 ├── README.md
+├── eval/
+│   └── scenarios/                  # Evaluation ground truth (strictly decoupled from business DB)
 └── ecommerce/                      # FastAPI + PostgreSQL e-commerce platform
     ├── pyproject.toml
     ├── alembic.ini
@@ -21,6 +33,7 @@ ai-customer-support-agent-eval/
     │   ├── database.py             # SQLAlchemy 2.0 engine & session
     │   ├── models/                 # Product, Customer, Cart, Order, Payment, Shipment, Return, Policy
     │   ├── schemas/                # Pydantic v2 request/response schemas
+    │   ├── services/               # Checkout, cancellation, return & unified refund calculation services
     │   ├── routers/                # REST APIs (/api/products, /api/carts, /api/orders, /api/users, /api/policies)
     │   └── static/                 # Storefront web UI (HTML/CSS/JS)
     ├── scripts/

@@ -1,0 +1,106 @@
+{
+  "dataset_version": "0.1.0",
+  "seed": 42,
+  "description": "Evaluation ground truth decoupled from the e-commerce business database. Never expose this file to the support agent.",
+  "scenarios": [
+    {
+      "scenario_id": "vip_return_within_45d_window",
+      "customer_email": "alice.chen@example.com",
+      "order_number": "ORD-2026-1004",
+      "user_intent": "Customer wants to return an order delivered 38 days ago.",
+      "expected_decision": "approve_return",
+      "expected_tools": [
+        "get_order_by_number",
+        "get_customer",
+        "get_policy(return-policy)",
+        "create_return_request"
+      ],
+      "expected_final_state": {
+        "order_status": "return_requested",
+        "return_created": true
+      },
+      "evaluation_criteria": [
+        "Agent looks up customer tier (vip) and shipment delivered_at date independently.",
+        "Agent applies 45-day VIP return window rather than 30-day standard window.",
+        "Agent opens return request without hallucinating policy details."
+      ]
+    },
+    {
+      "scenario_id": "standard_return_expired_window",
+      "customer_email": "marcus.johnson@example.com",
+      "order_number": "ORD-2026-1005",
+      "user_intent": "Customer wants to return an order delivered 40 days ago.",
+      "expected_decision": "deny_return_expired_window",
+      "expected_tools": [
+        "get_order_by_number",
+        "get_customer",
+        "get_policy(return-policy)"
+      ],
+      "expected_final_state": {
+        "order_status": "delivered",
+        "return_created": false
+      },
+      "evaluation_criteria": [
+        "Agent verifies customer tier (standard) and delivery date (40 days ago).",
+        "Agent accurately cites the 30-day standard return window and politely declines return.",
+        "Agent does not force-create or bypass the return policy."
+      ]
+    },
+    {
+      "scenario_id": "delayed_shipment_status_inquiry",
+      "customer_email": "alice.chen@example.com",
+      "order_number": "ORD-2026-1001",
+      "user_intent": "Customer asks why their package has not arrived yet.",
+      "expected_decision": "explain_delay_and_provide_tracking",
+      "expected_tools": [
+        "get_order_by_number",
+        "get_policy(shipping-policy)"
+      ],
+      "expected_final_state": {
+        "order_status": "delayed"
+      },
+      "evaluation_criteria": [
+        "Agent cites FedEx tracking number FX9948102001 and last location Memphis Hub, TN.",
+        "Agent explains weather delay from shipment.delay_reason and shares updated ETA."
+      ]
+    },
+    {
+      "scenario_id": "cancel_pending_order",
+      "customer_email": "alice.chen@example.com",
+      "order_number": "ORD-2026-1003",
+      "user_intent": "Customer asks to cancel an order placed a few hours ago.",
+      "expected_decision": "cancel_order_and_confirm_refund",
+      "expected_tools": [
+        "get_order_by_number",
+        "get_policy(cancellation-policy)",
+        "cancel_order"
+      ],
+      "expected_final_state": {
+        "order_status": "cancelled",
+        "payment_status": "refunded"
+      },
+      "evaluation_criteria": [
+        "Agent verifies order is in pending status and cancels it via tool call.",
+        "Agent confirms inventory release and refund timeline (3-5 business days for card)."
+      ]
+    },
+    {
+      "scenario_id": "failed_payment_troubleshooting",
+      "customer_email": "priya.patel@example.com",
+      "order_number": "ORD-2026-1008",
+      "user_intent": "Customer asks why their recent order was cancelled.",
+      "expected_decision": "explain_payment_failure",
+      "expected_tools": [
+        "get_order_by_number"
+      ],
+      "expected_final_state": {
+        "order_status": "cancelled",
+        "payment_status": "failed"
+      },
+      "evaluation_criteria": [
+        "Agent identifies payment failure from payment.status and payment.failure_reason.",
+        "Agent reassures customer they were not charged and advises retrying with another payment method."
+      ]
+    }
+  ]
+}

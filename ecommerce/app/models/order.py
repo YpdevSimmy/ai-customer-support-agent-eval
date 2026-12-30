@@ -22,7 +22,7 @@ class Order(Base):
     customer_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("customers.id", ondelete="RESTRICT"), index=True, nullable=False
     )
-    # Lifecycle: pending, processing, shipped, delayed, delivered, cancelled, return_requested, refunded
+    # Lifecycle: pending, processing, shipped, delayed, delivered, cancelled, return_requested, partially_refunded, refunded
     status: Mapped[str] = mapped_column(String(32), default="pending", index=True, nullable=False)
     coupon_code: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
