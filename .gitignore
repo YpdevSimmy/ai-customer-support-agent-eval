@@ -1,0 +1,30 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+.next/
+out/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+ecommerce/data/
+
+# Logs, Evaluation Outputs & Coverage
+*.log
+coverage/
+.pytest_cache/
