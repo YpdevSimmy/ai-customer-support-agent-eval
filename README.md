@@ -1,5 +1,7 @@
 # AI Customer Support Agent & Evaluation Framework
 
+[![CI](https://github.com/YpdevSimmy/ai-customer-support-agent-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/YpdevSimmy/ai-customer-support-agent-eval/actions/workflows/ci.yml)
+
 An AI-powered customer support agent paired with a systematic evaluation framework for measuring response quality, accuracy, safety, and reliability — starting with a realistic **FastAPI + PostgreSQL** e-commerce platform (**NovaMart**).
 
 ## Structure
