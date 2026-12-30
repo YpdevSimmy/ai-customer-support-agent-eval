@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMart — E-Commerce Storefront</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark">N</span>
+        <div>
+          <div class="brand-name">NovaMart</div>
+          <div class="brand-sub">FastAPI + PostgreSQL Store</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search products, brands, SKUs..."
+          aria-label="Search products"
+        />
+        <button id="searchBtn" class="btn btn-primary btn-sm">Search</button>
+      </div>
+
+      <div class="nav-actions">
+        <label class="customer-picker" title="Switch active demo customer">
+          <span class="picker-label">Account</span>
+          <select id="customerSelect" aria-label="Select customer"></select>
+        </label>
+        <button id="policiesBtn" class="btn btn-ghost btn-sm">Policies</button>
+        <button id="ordersBtn" class="btn btn-ghost btn-sm">My Orders</button>
+        <button id="cartBtn" class="btn btn-dark btn-sm">
+          Cart <span id="cartBadge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="toolbar">
+      <div id="categoryPills" class="category-pills" aria-label="Product categories"></div>
+      <div class="sort-controls">
+        <label class="checkbox-inline">
+          <input id="inStockToggle" type="checkbox" />
+          <span>In stock only</span>
+        </label>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="rating_desc">Top Rated</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="results-meta">
+      <span id="resultsSummary">Loading catalog...</span>
+      <div class="promo-hint">
+        Promo codes: <code>SAVE10</code> (10% off) · <code>WELCOME15</code> (15% off $75+) · <code>FREESHIP</code>
+      </div>
+    </section>
+
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+    <nav id="pagination" class="pagination" aria-label="Catalog pagination"></nav>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartOverlay" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h2>Shopping Cart</h2>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div id="cartTotals" class="cart-totals"></div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          <span>Shipping Address</span>
+          <input id="shippingAddressInput" type="text" required placeholder="Street, City, State, ZIP" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Coupon Code</span>
+            <input id="couponInput" type="text" placeholder="SAVE10 / FREESHIP" />
+          </label>
+          <label>
+            <span>Payment Method</span>
+            <select id="paymentMethodSelect">
+              <option value="card">Credit Card</option>
+              <option value="paypal">PayPal</option>
+              <option value="apple_pay">Apple Pay</option>
+            </select>
+          </label>
+        </div>
+        <label class="checkbox-inline">
+          <input id="simulateFailCheck" type="checkbox" />
+          <span>Simulate payment failure (test edge case)</span>
+        </label>
+        <button id="checkoutSubmitBtn" type="submit" class="btn btn-primary btn-full">
+          Place Order
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Product Details</h2>
+        <button class="icon-btn" data-close-modal="productModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="productModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="ordersModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Order History &amp; Tracking</h2>
+          <p id="ordersModalSub" class="muted"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="ordersModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="ordersModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Policies Modal -->
+  <div id="policiesModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2>Store Policies</h2>
+        <button class="icon-btn" data-close-modal="policiesModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="policiesModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -19,8 +19,10 @@ build/
 out/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
+ecommerce/data/
 
 # Logs, Evaluation Outputs & Coverage
 *.log
